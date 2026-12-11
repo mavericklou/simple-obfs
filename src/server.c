@@ -241,7 +241,8 @@ create_and_bind(const char *host, const char *port, int mptcp)
         }
 
         if (rp->ai_family == AF_INET6) {
-            int ipv6only = host ? 1 : 0;
+            struct sockaddr_in6 *addr6 = (struct sockaddr_in6 *)rp->ai_addr;
+            int ipv6only = IN6_IS_ADDR_UNSPECIFIED(&addr6->sin6_addr) ? 0 : 1;
             setsockopt(listen_sock, IPPROTO_IPV6, IPV6_V6ONLY, &ipv6only, sizeof(ipv6only));
         }
 
